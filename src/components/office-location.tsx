@@ -2,14 +2,74 @@
 
 import React from "react";
 
+interface ActionPillButtonProps {
+  href: string;
+  label: string;
+  external?: boolean;
+  className?: string;
+}
+
+const ActionPillButton = ({
+  href,
+  label,
+  external = false,
+  className = "w-full sm:w-auto shrink-0",
+}: ActionPillButtonProps) => (
+  <a
+    href={href}
+    target={external ? "_blank" : undefined}
+    rel={external ? "noopener noreferrer" : undefined}
+    aria-label={label}
+    className={`relative inline-flex items-center justify-between h-[48px] md:h-[50px] 2xl:h-[54px] rounded-full bg-gradient-to-b from-[#ffa479] to-[#de5e18] overflow-hidden shadow-[0px_6px_16px_rgba(222,94,24,0.35)] hover:shadow-[0px_8px_20px_rgba(222,94,24,0.5)] transition-all group cursor-pointer ${className}`}
+  >
+    {/* Inner Left Pill with right shadow */}
+    <span className="flex-1 sm:flex-none h-full px-3.5 md:px-4 2xl:px-5 rounded-full bg-gradient-to-b from-[#ffa479] to-[#de5e18] drop-shadow-[4px_0px_6px_rgba(0,0,0,0.25)] flex items-center justify-center gap-[5px] md:gap-[6px] transform group-hover:translate-x-[3px] transition-transform duration-300 z-10">
+      <span className="w-[7px] h-[7px] 2xl:w-[8px] 2xl:h-[8px] rounded-full bg-[#00ff00] shrink-0 shadow-[0_0_8px_#00ff00] animate-pulse" />
+      <span className="font-medium text-[13px] md:text-[13.5px] 2xl:text-[15px] text-white tracking-tight whitespace-nowrap">
+        {label}
+      </span>
+    </span>
+
+    {/* Right Arrow Icon */}
+    <span className="pl-2.5 pr-3 md:pl-3 md:pr-3.5 2xl:pl-3.5 2xl:pr-4 flex items-center justify-center transform group-hover:translate-x-[3px] transition-transform duration-300 z-0 shrink-0">
+      <svg
+        className="w-[16px] h-[16px] md:w-[17px] md:h-[17px] 2xl:w-[19px] 2xl:h-[19px] text-white"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.5}
+        viewBox="0 0 24 24"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
+      </svg>
+    </span>
+  </a>
+);
+
+const MAP_EMBED_URL =
+  "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s28.439158,77.0909696!6i16";
+
+const OfficeMapEmbed = React.memo(function OfficeMapEmbed() {
+  return (
+    <iframe
+      src={MAP_EMBED_URL}
+      allowFullScreen
+      referrerPolicy="no-referrer-when-downgrade"
+      title="Southern Edge Marketing Location"
+      className="absolute inset-0 block w-full h-full border-0"
+    />
+  );
+});
+
 export const OfficeLocation = () => {
   const mapShareUrl = "https://share.google/93z22o6RCevNs5X8T";
 
   return (
-    <section className="w-full mt-4 mb-16 md:mb-20">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+    <section className="w-full max-w-[1400px] mx-auto mt-4 mb-16 md:mb-20">
+      <div className="w-full rounded-[32px] border-4 border-[#432d1c]/10 bg-white p-3.5 sm:p-4 md:p-6 shadow-[0_12px_40px_rgba(0,0,0,0.03)] grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
         {/* Left Information Card */}
-        <div className="lg:col-span-5 bg-white rounded-[28px] p-8 md:p-10 shadow-sm border border-black/5 flex flex-col justify-between">
+        <div className="xl:col-span-7 bg-[#f2decc]/30 rounded-[24px] p-5 sm:p-6 md:p-8 flex flex-col justify-between">
           <div>
             {/* Location Icon Badge */}
             <div className="w-12 h-12 rounded-2xl bg-[#fef3c7] flex items-center justify-center text-[#d97706] mb-6">
@@ -63,38 +123,31 @@ export const OfficeLocation = () => {
           </div>
 
           {/* Action Buttons: Call, WhatsApp, Directions */}
-          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 2xl:gap-3">
             <a
               href="tel:+918700901769"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-white font-medium bg-[#de5e18] hover:bg-[#c24f12] shadow-sm hover:shadow-md transition-all duration-300 text-[15px]"
+              aria-label="Call +91 87009 01769"
+              title="Call +91 87009 01769"
+              className="flex items-center justify-center size-[48px] md:size-[50px] 2xl:size-[54px] shrink-0 rounded-full bg-gradient-to-b from-[#ffa479] to-[#de5e18] text-white shadow-[0px_6px_16px_rgba(222,94,24,0.35)] hover:shadow-[0px_8px_20px_rgba(222,94,24,0.5)] active:scale-95 transition-all"
             >
-              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
-              Call Now
+              <svg className="w-[18px] h-[18px] md:w-[20px] md:h-[20px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z" />
+              </svg>
             </a>
-            <a
+            <ActionPillButton
               href="https://wa.me/918700901769"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-white font-medium bg-[#25d366] hover:bg-[#1fb857] shadow-sm hover:shadow-md transition-all duration-300 text-[15px]"
-            >
-              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>
-              WhatsApp Us
-            </a>
-            <a
-              href={mapShareUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-6 py-3.5 rounded-full text-[#de5e18] font-semibold border-[1.5px] border-[#de5e18] hover:bg-[#de5e18]/5 transition-all duration-300 text-[15px]"
-            >
-              Get Directions
-            </a>
+              label="WhatsApp Us"
+              external
+              className="flex-1 sm:flex-none sm:w-auto sm:shrink-0"
+            />
+            <ActionPillButton href={mapShareUrl} label="Get Directions" external />
           </div>
         </div>
 
         {/* Right Map Container */}
-        <div className="lg:col-span-7 bg-white rounded-[28px] overflow-hidden border border-black/10 shadow-sm relative min-h-[420px] md:min-h-[480px] flex">
-          {/* Floating Card Overlay */}
-          <div className="absolute top-4 left-4 z-10 bg-white/95 backdrop-blur-sm rounded-xl p-3.5 shadow-md border border-black/10 max-w-[280px] sm:max-w-[320px] pointer-events-auto">
+        <div className="xl:col-span-5 bg-white rounded-[24px] overflow-hidden border border-black/10 relative isolate flex flex-col">
+          {/* Info Card: stacked cleanly above map on mobile, floating overlay on md+ */}
+          <div className="relative z-10 w-full bg-white p-4 border-b border-black/10 md:border md:border-black/10 md:absolute md:top-4 md:left-4 md:w-auto md:max-w-[300px] md:bg-white/95 md:backdrop-blur-sm md:rounded-xl md:p-3.5 md:shadow-md pointer-events-auto">
             <h4 className="font-bold text-[14px] text-black tracking-tight leading-tight uppercase">
               Southern Edge Marketing
             </h4>
@@ -134,18 +187,10 @@ export const OfficeLocation = () => {
             </div>
           </div>
 
-          {/* Interactive Google Map iframe */}
-          <iframe
-            src="https://maps.google.com/maps?q=28.439158,77.0909696+(Southern+Edge+Marketing)&z=16&output=embed"
-            width="100%"
-            height="100%"
-            style={{ border: 0, minHeight: "420px" }}
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            title="Southern Edge Marketing Location"
-            className="w-full h-full flex-grow rounded-[28px]"
-          />
+          {/* Interactive Google Map Wrapper: explicit height guarantees full 100% map rendering on mobile & desktop */}
+          <div className="relative w-full h-[340px] sm:h-[380px] md:h-[440px] xl:h-auto xl:flex-grow xl:min-h-[480px] bg-[#ebe6dc]">
+            <OfficeMapEmbed />
+          </div>
         </div>
       </div>
     </section>
