@@ -175,6 +175,21 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/services/scalable%20application%20development%20solutions",
+        destination: "/services/app-development",
+        permanent: true,
+      },
+      {
+        source: "/services/scalable application development solutions",
+        destination: "/services/app-development",
+        permanent: true,
+      },
+      {
+        source: "/explore-more",
+        destination: "/blogs",
+        permanent: true,
+      },
+      {
         source: "/services/photography-and-videography",
         destination: "/services/social-media-management",
         permanent: true,

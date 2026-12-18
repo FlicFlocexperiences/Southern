@@ -27,9 +27,11 @@ const INTERNAL_REDIRECT_MAP: Record<string, string> = {
   "/services/social-media": "/services/social-media-management",
   "/services/application-development": "/services/app-development",
   "/services/scalable-application-development-solutions": "/services/app-development",
+  "/services/scalable application development solutions": "/services/app-development",
   "/services/advanced-search-engine-optimization-services": "/services/seo",
   "/services/seo-services": "/services/seo",
   "/digital-marketing-agency-dubai": "/services/web-development/dubai",
+  "/explore-more": "/blogs",
   "/author": "/authors/ameet-nangia",
   "/author/": "/authors/ameet-nangia",
   "/author/ameet-nangia": "/authors/ameet-nangia",
@@ -91,8 +93,14 @@ export function cleanInternalNofollow(html: string): string {
         }
 
         const lowerPath = urlPath.toLowerCase();
+        let decodedLowerPath = lowerPath;
+        try {
+          decodedLowerPath = decodeURIComponent(lowerPath);
+        } catch {}
         if (INTERNAL_REDIRECT_MAP[lowerPath]) {
           urlPath = INTERNAL_REDIRECT_MAP[lowerPath];
+        } else if (INTERNAL_REDIRECT_MAP[decodedLowerPath]) {
+          urlPath = INTERNAL_REDIRECT_MAP[decodedLowerPath];
         }
 
         const finalHref = origin ? `${origin}${urlPath}` : urlPath;

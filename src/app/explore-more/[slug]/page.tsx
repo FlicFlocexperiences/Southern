@@ -82,8 +82,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Explore More",
-            "item": "https://www.southernedgemarketing.com/explore-more",
+            "name": "Blogs",
+            "item": "https://www.southernedgemarketing.com/blogs",
           },
           {
             "@type": "ListItem",
